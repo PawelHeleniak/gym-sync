@@ -65,6 +65,9 @@
   </div>
   @if(!stepsView){
   <div class="control mt-1">
+    <button (click)="generateRaport()" class="ui-btn control__btn">
+      Pobierz plan
+    </button>
     <a routerLink="/trening" class="ui-btn control__btn">Powrót</a>
     @if(routerId){
     <a

@@ -24,8 +24,10 @@
     "@angular/platform-browser": "^20.0.0",
     "@angular/router": "^20.0.0",
     "@lucide/angular": "^1.66.0",
+    "@types/pdfmake": "^0.3.3",
     "apexcharts": "^5.10.3",
     "ng-apexcharts": "^2.3.0",
+    "pdfmake": "^0.3.15",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0",
     "zone.js": "~0.15.0"

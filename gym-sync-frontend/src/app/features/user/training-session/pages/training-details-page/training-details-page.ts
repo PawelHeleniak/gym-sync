@@ -5,6 +5,9 @@ import { CommonModule } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 
 import { TrainingService } from '../../../../../shared/services/training-session.service';
+import pdfMake from 'pdfmake/build/pdfmake';
+import 'pdfmake/build/vfs_fonts';
+import { TDocumentDefinitions } from 'pdfmake/interfaces';
 
 @Component({
   selector: 'app-training-details-page',
@@ -43,6 +46,7 @@ export class TrainingDetailsPage {
         this.time = formatTime(response.estimatedTime);
         this.selectedTraining = response;
         // this.calculateTime();
+        console.log('selectedTraining', this.selectedTraining);
       },
       error: console.error,
     });
@@ -54,5 +58,117 @@ export class TrainingDetailsPage {
 
   goToWorkout() {
     // this.goWorkout.emit();
+  }
+  generateRaport() {
+    const training = this.selectedTraining;
+    const headerColor = '#191529';
+    const exercises = training.exercises.filter(
+      (exercise) => !exercise.isBreak && exercise.type !== 'break',
+    );
+    const setsCount = exercises.reduce(
+      (sum, exercise) => sum + exercise.sets.length,
+      0,
+    );
+
+    const docDefinition: TDocumentDefinitions = {
+      pageSize: 'A4',
+      pageMargins: [40, 40, 40, 40],
+      content: [
+        {
+          text: `${training.name}`,
+          style: 'header',
+        },
+        {
+          columns: [
+            {
+              stack: [
+                { text: 'CZAS TRENINGU', style: 'summaryLabel' },
+                {
+                  text: `${formatTime(training.estimatedTime)} h`,
+                  style: 'summaryValue',
+                },
+              ],
+            },
+            {
+              stack: [
+                { text: 'ILOŚĆ ĆWICZEŃ', style: 'summaryLabel' },
+                { text: `${exercises.length}`, style: 'summaryValue' },
+              ],
+            },
+            {
+              stack: [
+                { text: 'ILOŚĆ SERII', style: 'summaryLabel' },
+                { text: `${setsCount}`, style: 'summaryValue' },
+              ],
+            },
+          ],
+          columnGap: 12,
+          margin: [0, 0, 0, 20],
+        },
+        {
+          table: {
+            headerRows: 1,
+            widths: ['*', 160, 45],
+            body: [
+              ['Nazwa ćwiczenia', 'Parametry serii', 'Przerwa'].map((text) => ({
+                text,
+                style: 'tableHeader',
+              })),
+              ...training.exercises.map((e) => [
+                e.name,
+                e.sets.map(
+                  (s) =>
+                    `${s.weight ?? 0} kg x ${
+                      s.timeCount !== 0
+                        ? `${s.timeCount} sek.`
+                        : `${s.repsCount} powt.`
+                    }`,
+                ),
+                `${e.breakTime} s.`,
+              ]),
+            ],
+          },
+          layout: {
+            fillColor: (rowIndex) =>
+              rowIndex === 0
+                ? headerColor
+                : rowIndex % 2 === 0
+                  ? '#f2f2f2'
+                  : '#ffffff',
+            paddingLeft: () => 10,
+            paddingRight: () => 10,
+            paddingTop: () => 6,
+            paddingBottom: () => 6,
+          },
+        },
+      ],
+      styles: {
+        summaryLabel: {
+          fontSize: 9,
+          bold: true,
+          color: headerColor,
+          margin: [0, 0, 0, 4],
+        },
+        summaryValue: {
+          fontSize: 18,
+          bold: true,
+          color: headerColor,
+        },
+        header: {
+          fontSize: 20,
+          bold: true,
+          color: headerColor,
+          margin: [0, 0, 0, 10],
+        },
+        tableHeader: {
+          fillColor: headerColor,
+          color: '#ffffff',
+          bold: true,
+        },
+      },
+    };
+    void pdfMake
+      .createPdf(docDefinition)
+      .download(`Plan treningowy - ${training.name}`);
   }
 }
