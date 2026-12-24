@@ -62,7 +62,7 @@ export class TrainingDetailsPage {
   }
   generateRaport() {
     const training = this.selectedTraining;
-    const headerColor = '#191529';
+    const headerColor = '#1b1b1f';
     const exercises = training.exercises.filter(
       (exercise) => !exercise.isBreak && exercise.type !== 'break',
     );

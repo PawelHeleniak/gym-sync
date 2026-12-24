@@ -44,7 +44,7 @@ export class CalendarCard implements OnInit {
     },
     {
       text: 'Zaplanowany trening',
-      color: 'var(--color-btn-secondary)',
+      color: 'var(--color-calendar-planned)',
     },
     {
       text: 'Dodatkowa aktywność',
@@ -63,6 +63,7 @@ export class CalendarCard implements OnInit {
     });
     this.trainingService.getWorkoutDays().subscribe((data) => {
       this.training = data;
+      this.generateCalendar();
     });
   }
 

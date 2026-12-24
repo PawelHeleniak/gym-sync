@@ -59,16 +59,13 @@
       transition: 0.2s ease-in color;
     }
     &:hover {
-      background: #4a097933;
-      border: 1px solid #4a097933;
-      backdrop-filter: blur(0.8rem);
-      -webkit-backdrop-filter: blur(0.8rem);
+      background: var(--color-bg-surface);
+      border-color: var(--border-color);
     }
-    &--active {
-      background: #4a097933;
-      backdrop-filter: blur(0.8rem);
-      -webkit-backdrop-filter: blur(0.8rem);
-      border: 1px solid #641ad933;
+    &--active,
+    &--active:hover {
+      background: var(--accent-opacity);
+      border-color: var(--accent);
       svg {
         color: var(--accent);
       }

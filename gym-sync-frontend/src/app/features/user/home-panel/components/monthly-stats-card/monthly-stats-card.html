@@ -66,11 +66,12 @@
       <div
         class="stats__item--count"
         [class.stats__item--pending]="isStreakPending"
-        [attr.title]="isStreakPending ? 'W tym tygodniu nie masz jeszcze treningu' : null"
       >
         {{ streak }} tyg.
       </div>
-      <div class="stats__item--subname">Z rzędu</div>
+      <div class="stats__item--subname">
+        {{ isStreakPending ? 'W tym tygodniu nie masz jeszcze treningu' : 'Z rzędu' }}
+      </div>
     </div>
   </div>
 </div>

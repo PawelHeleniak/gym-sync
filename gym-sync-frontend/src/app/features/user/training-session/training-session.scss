@@ -48,9 +48,9 @@
     width: calc(100% - 4rem);
     height: max-content;
     padding: 5px;
-    background-color: var(--border-color);
+    background-color: var(--color-bg-surface);
     border-radius: var(--border-radius-secondary);
-    border: 1px solid hsl(275deg 24.63% 22.92%);
+    border: 1px solid var(--border-color);
     gap: 5px;
     &--active {
       display: flex;
@@ -80,25 +80,12 @@
     border-radius: 50rem;
     border: none;
     background: transparent;
-    &:hover {
-      i {
-        &::after {
-          background: #ffff00;
-          box-shadow: rgba(255, 255, 0, 0.4) 0px 0px 12px 8px;
-        }
-      }
-    }
-    &--active {
-      i {
-        color: #ffff00 !important;
-        &::after {
-          background: #ffff00;
-          box-shadow: rgba(255, 255, 0, 0.4) 0px 0px 12px 8px;
-        }
-      }
+    &:hover i,
+    &--active i {
+      color: var(--warning);
     }
     i {
-      color: var(--primary);
+      color: var(--color-text-secondary);
       width: 2.4rem;
       height: 2.4rem;
       position: relative;
@@ -106,18 +93,6 @@
       justify-content: center;
       align-items: center;
       border-radius: 5rem;
-      &::after {
-        content: "";
-        position: absolute;
-        left: 50%;
-        bottom: 50%;
-        transform: translate(50%, 50%);
-        width: 0rem;
-        height: 0rem;
-        transform: translateX(-50%);
-        transition: 0.2s ease-in height;
-        z-index: -1;
-      }
     }
   }
 }
@@ -126,11 +101,9 @@
   flex-direction: row;
   justify-content: space-between;
   &--btn {
-    background: rgba(74, 9, 121, 0.2);
+    background: var(--color-bg-surface);
     border-radius: 16px;
-    backdrop-filter: blur(0.8rem);
-    -webkit-backdrop-filter: blur(0.8rem);
-    border: 1px solid rgba(100, 26, 217, 0.2);
+    border: 1px solid var(--border-color);
     position: relative;
     overflow: hidden;
     height: 4.2rem;

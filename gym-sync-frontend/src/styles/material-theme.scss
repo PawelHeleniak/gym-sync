@@ -48,19 +48,25 @@
   }
   &--success {
     .mdc-snackbar__surface {
-      background-color: var(--success) !important;
+      background-color: var(--color-btn-success) !important;
+    }
+    .mdc-snackbar__label {
+      color: var(--color-text-primary);
     }
   }
   &--warning {
     .mdc-snackbar__surface {
-      background-color: var(--warning) !important;
+      background-color: var(--color-btn-danger) !important;
+    }
+    .mdc-snackbar__label {
+      color: var(--color-text-primary);
     }
   }
 }
 // ===== Style MatDialog =====
 .mat-mdc-dialog-surface {
   padding: 1rem;
-  background-color: var(--border-color) !important;
+  background-color: var(--color-bg-surface) !important;
   color: var(--color-text-primary) !important;
   border: none;
   border-radius: var(--border-radius-primary) !important;
@@ -84,9 +90,9 @@
       margin-top: 0.5rem;
     }
     &__error {
-      color: var(--warning);
-      background-color: var(--warning-opacity);
-      border: 1px solid var(--warning);
+      color: var(--danger);
+      background-color: var(--color-btn-danger);
+      border: 1px solid var(--danger);
       padding: 1rem;
       border-radius: var(--border-radius-primary);
       text-align: center;

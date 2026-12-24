@@ -62,13 +62,15 @@
       opacity: 0.35;
     }
     &--planWorkout {
-      background-color: var(--color-btn-secondary);
+      background-color: var(--color-calendar-planned);
     }
     &--workout {
       background-color: var(--primary);
     }
     &--today {
       background-color: var(--accent);
+      color: var(--color-bg-primary);
+      font-weight: 600;
     }
   }
 }

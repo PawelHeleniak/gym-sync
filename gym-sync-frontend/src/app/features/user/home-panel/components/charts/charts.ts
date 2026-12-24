@@ -56,7 +56,7 @@ export class Charts implements OnInit {
         ],
         labels: {
           style: {
-            colors: '#94a3b8',
+            colors: '#aab4c5',
             fontSize: '12px',
           },
         },
@@ -67,12 +67,12 @@ export class Charts implements OnInit {
         labels: {
           show: false,
           style: {
-            colors: '#94a3b8',
+            colors: '#aab4c5',
           },
           formatter: (value) => Math.round(value).toString(),
         },
       },
-      colors: ['hsl(271, 80%, 38%)'],
+      colors: ['#bc9af4'],
       dataLabels: {
         enabled: false,
       },
@@ -80,7 +80,7 @@ export class Charts implements OnInit {
         width: 0,
       },
       grid: {
-        borderColor: '#334155',
+        borderColor: '#333338',
         padding: {
           top: -10,
           right: 0,
@@ -91,7 +91,7 @@ export class Charts implements OnInit {
       legend: {
         position: 'bottom',
         labels: {
-          colors: '#94a3b8',
+          colors: '#aab4c5',
         },
       },
       tooltip: {

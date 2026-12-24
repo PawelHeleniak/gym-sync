@@ -106,12 +106,12 @@
     }
     &--last {
       span {
-        color: hsl(42.06deg 100% 40%);
+        color: var(--warning);
       }
     }
     &--stop {
       span {
-        color: var(--warning);
+        color: var(--danger);
       }
     }
     &--line {
@@ -214,6 +214,6 @@
   }
   100% {
     width: 0%;
-    background-color: var(--warning);
+    background-color: var(--danger);
   }
 }

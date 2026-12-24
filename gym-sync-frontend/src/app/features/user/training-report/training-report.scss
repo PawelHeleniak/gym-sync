@@ -26,15 +26,7 @@
     border: 1px solid var(--border-color);
     &--active {
       background-color: var(--color-btn-secondary);
-      &::before {
-        height: 0.4rem;
-        box-shadow:
-          rgb(128, 41, 221) 0px 0px 5px,
-          rgb(150, 80, 235) 0px 0px 15px,
-          rgb(170, 120, 245) 0px 0px 30px,
-          rgb(190, 160, 255) 0px 0px 60px;
-        background: rgb(90, 30, 160);
-      }
+      border-color: var(--accent);
     }
   }
 }
@@ -100,7 +92,7 @@
         bottom: 0;
         width: 100%;
         height: 0.1rem;
-        background-color: #372c3b;
+        background-color: var(--color-bg-surface);
       }
     }
     &--break {

@@ -25,6 +25,7 @@
         @for (day of days; track day.date; let i = $index) {
         <div
           class="calendar__day"
+          [attr.aria-current]="day.isToday ? 'date' : null"
           [ngClass]="{
           'calendar__day--opacity': !day.isCurrentMonth,
           'calendar__day--today': day.isToday,
