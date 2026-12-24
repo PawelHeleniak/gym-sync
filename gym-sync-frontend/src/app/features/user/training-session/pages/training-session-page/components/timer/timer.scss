@@ -7,44 +7,46 @@
   }
 }
 .timer {
-  &__center {
-    display: flex;
-    justify-content: center;
-    margin-bottom: 3.2rem;
+  &__eyebrow {
+    font-size: var(--font-size-base);
+    color: var(--color-text-secondary);
+    margin-bottom: 0.5rem;
   }
-  &__time {
-    width: max-content;
-    text-align: center;
+  &__duration {
+    width: 100%;
     font-size: 4.2rem;
     display: flex;
     flex-direction: column;
     position: relative;
     justify-content: center;
-    span {
-      &:first-child {
-        font-weight: bold;
-        background: linear-gradient(
-          135deg,
-          hsl(270, 76%, 69%),
-          hsl(280, 55%, 42%)
-        );
-        background-clip: text;
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-      }
-      &:last-child {
-        font-size: var(--font-size-xl);
-      }
-    }
+    font-weight: 600;
+  }
+  &__details {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border-color);
+  }
+  &__detail {
+    display: flex;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+  &__label {
+    color: var(--color-text-secondary);
   }
   &__list {
     display: flex;
     flex-direction: column;
     gap: 1rem;
+    margin-top: 1rem;
   }
   &__list--header {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
     padding: 0 1rem;
     div {
       &:nth-child(2) {

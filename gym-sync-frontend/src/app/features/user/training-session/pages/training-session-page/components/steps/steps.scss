@@ -45,6 +45,12 @@
     .workout__eyebow {
       margin-bottom: 2rem;
     }
+    &--break {
+      .workout__parameter {
+        color: var(--color-text-primary);
+        border: none;
+      }
+    }
   }
   &__parameters {
     display: flex;
@@ -162,23 +168,42 @@
   }
   &__btns {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr 2fr;
     grid-template-areas:
       "topLeft topRight"
       "bottom bottom";
 
     gap: 1rem;
 
-    & > :nth-child(1) {
+    & > .forward {
       grid-area: bottom;
     }
 
-    & > :nth-child(2) {
+    & > .return {
       grid-area: topLeft;
     }
 
-    & > :nth-child(3) {
+    & > .next {
       grid-area: topRight;
+    }
+    &--stop {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-top: 2rem;
+      button {
+        width: max-content;
+      }
+    }
+  }
+  &__btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    svg {
+      height: 22px;
+      width: 22px;
     }
   }
 }

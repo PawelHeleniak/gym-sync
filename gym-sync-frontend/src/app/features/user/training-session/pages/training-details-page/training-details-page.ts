@@ -3,6 +3,7 @@ import { formatTime } from '../../../../../shared/utils/time';
 import { TrainingList } from '../../../../../shared/models/training.model';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
+import { LucideDynamicIcon } from '@lucide/angular';
 
 import { TrainingService } from '../../../../../shared/services/training-session.service';
 import pdfMake from 'pdfmake/build/pdfmake';
@@ -11,7 +12,7 @@ import { TDocumentDefinitions } from 'pdfmake/interfaces';
 
 @Component({
   selector: 'app-training-details-page',
-  imports: [CommonModule, RouterLink],
+  imports: [CommonModule, RouterLink, LucideDynamicIcon],
   templateUrl: './training-details-page.html',
   styleUrl: './training-details-page.scss',
 })

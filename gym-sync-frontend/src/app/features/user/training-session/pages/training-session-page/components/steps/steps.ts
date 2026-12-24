@@ -19,10 +19,11 @@ import { CommonModule } from '@angular/common';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { formatTime } from '../../../../../../../shared/utils/time';
 import { TimeItem } from '../../../../models/training-session.model';
+import { LucideDynamicIcon } from '@lucide/angular';
 
 @Component({
   selector: 'app-steps',
-  imports: [FormsModule, CommonModule],
+  imports: [FormsModule, CommonModule, LucideDynamicIcon],
   templateUrl: './steps.html',
   styleUrl: './steps.scss',
 })
@@ -150,6 +151,19 @@ export class Steps implements OnInit, OnDestroy {
       this.currentExerciseIndex++;
       this.currentRepIndex = 0;
     }
+    this.intervalState = false;
+    this.timer(this.currentExercise.breakTime || 0);
+  }
+  forward() {
+    this.currentExercise.sets.forEach((e, index) => {
+      if (!e.done) {
+        this.currentRepIndex = index;
+        this.handleDoneWorkout();
+        e.done = true;
+      }
+    });
+    this.currentExerciseIndex++;
+    this.currentRepIndex = 0;
     this.intervalState = false;
     this.timer(this.currentExercise.breakTime || 0);
   }

@@ -1,13 +1,21 @@
-<h2 class="layout__header">Stoper</h2>
-<div class="layout__box box">
+<h2 class="layout__header" style="visibility: hidden">Stoper</h2>
+<div class="layout__box">
   <div class="timer">
-    <div class="timer__center">
-      <div class="timer__time">
-        <span class="timer__time--start">{{ startTimeFromatted }}</span>
-        <span class="timer__time--end">{{endTimeFromatted}}</span>
+    <div class="timer__box box">
+      <p class="timer__eyebrow">Czas trwania sesji</p>
+      <span class="timer__duration">{{ startTimeFromatted }}</span>
+      <div class="timer__details">
+        <div class="timer__detail">
+          <span class="timer__label">Szacowany czas treningu</span>
+          <span class="timer__value">{{endTimeFromatted}}</span>
+        </div>
+        <div class="timer__detail">
+          <span class="timer__label">Przewidywany koniec</span>
+          <span class="timer__value">{{endDateTimeFromatted}}</span>
+        </div>
       </div>
     </div>
-    <div class="timer__list">
+    <div class="timer__list box">
       <div class="timer__list--header">
         <div class="timer__workout">Nazwa ćwicznia</div>
         <div class="timer__sets">Szczegóły serii</div>

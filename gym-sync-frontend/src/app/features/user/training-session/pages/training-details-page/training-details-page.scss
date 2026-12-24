@@ -128,5 +128,18 @@
   gap: 1rem;
   &__btn {
     width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    svg {
+      width: 22px;
+      height: 22px;
+    }
+    &.download {
+      width: 60px;
+      height: 46px;
+      min-width: 60px;
+    }
   }
 }

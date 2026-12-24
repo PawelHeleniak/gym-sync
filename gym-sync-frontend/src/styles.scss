@@ -159,7 +159,8 @@ button {
 .ui-btn {
   padding: 1.2rem 1.6rem;
   border: none;
-  border-radius: var(--border-radius-secondary);
+  // border-radius: var(--border-radius-secondary);
+  border-radius: var(--border-radius-primary);
   background-color: var(--color-btn);
   position: relative;
   overflow: hidden;
@@ -186,21 +187,25 @@ button {
     }
   }
   &--arrow {
+    svg,
     i {
-      transition: 0.2s ease-in transform;
+      transition: 0.15s ease-in transform;
     }
     &:hover {
+      svg,
       i {
         transform: translateX(0.4rem);
       }
     }
   }
   &--arrow-left {
+    svg,
     i {
-      transition: 0.2s ease-in transform;
+      transition: 0.15s ease-in transform;
     }
 
     &:hover {
+      svg,
       i {
         transform: translateX(-0.4rem);
       }

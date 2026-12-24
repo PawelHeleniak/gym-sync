@@ -33,11 +33,16 @@
         </div>
       </div>
       }@else{
-      <div class="workout__info v-hidden">
-        <span class="workout__eyebow">Parametry serii</span>
+      <div class="workout__info workout__info--break">
+        <span class="workout__eyebow">Następne ćwiczenie</span>
         <div class="workout__parameters">
-          <div class="workout__parameter">Ciężar: <span>- kg.</span></div>
-          <div class="workout__parameter">Powtórzenia: <span>-</span></div>
+          <div class="workout__parameter">
+            <p>
+              {{selectedTraining.exercises[currentExerciseIndex + 1].name}} -
+              {{selectedTraining.exercises[currentExerciseIndex +
+              1].sets.length}} serie
+            </p>
+          </div>
         </div>
       </div>
       }
@@ -97,38 +102,52 @@
   </div>
 </div>
 <div class="workout__btns button mt-1">
-  @if (!endTraining) {
-  <button class="workout__btn ui-btn ui-btn--danger" (click)="backToList()">
-    <i class="fa-solid fa-x"></i>
-    Przerwij trening
+  @if (!endTraining) { @if(currentExerciseIndex <
+  selectedTraining.exercises.length - 1){
+  <button class="workout__btn ui-btn forward" (click)="forward()">
+    <svg lucideIcon="step-forward" aria-hidden="true"></svg>
+    Pomiń ćwiczenie
   </button>
-
-  @if (currentExerciseIndex !== 0 || currentRepIndex !== 0) {
-  <button class="workout__btn ui-btn" (click)="back()">
-    <i class="fa-solid fa-arrow-left"></i> Wstecz
-  </button>
-  } @else {
-  <button class="workout__btn ui-btn" (click)="backToList()">
-    <i class="fa-solid fa-arrow-left"></i> Powrót
-  </button>
-  } @if (!isLastStep) {
-  <button class="workout__btn ui-btn ui-btn--arrow" (click)="next()">
-    Następne <i class="fa-solid fa-arrow-right"></i>
+  } @if (currentExerciseIndex !== 0 || currentRepIndex !== 0) {
+  <button class="workout__btn ui-btn return" (click)="back()">
+    <svg lucideIcon="arrow-left" aria-hidden="true"></svg> Wstecz
   </button>
   } @else {
   <button
-    class="workout__btn ui-btn ui-btn--success"
+    class="workout__btn ui-btn ui-btn--arrow-left return"
+    (click)="backToList()"
+  >
+    <svg lucideIcon="arrow-left" aria-hidden="true"></svg> Powrót
+  </button>
+  } @if (!isLastStep) {
+  <button
+    class="workout__btn ui-btn ui-btn--primary ui-btn--arrow next"
+    (click)="next()"
+  >
+    Następne <svg lucideIcon="arrow-right" aria-hidden="true"></svg>
+  </button>
+  } @else {
+  <button
+    class="workout__btn ui-btn ui-btn--success next"
     (click)="hanldeEndTraining()"
   >
-    <i class="fa-solid fa-check"></i> Zakończ trening
+    <svg lucideIcon="check" aria-hidden="true"></svg> Zakończ trening
   </button>
   } } @else {
   <button class="workout__btn ui-btn" (click)="backToList()">
-    <i class="fa-solid fa-arrow-left"></i> Powrót do listy ćwiczeń
+    <svg lucideIcon="arrow-left" aria-hidden="true"></svg> Powrót do listy
+    ćwiczeń
   </button>
   }
 </div>
-}
+@if (!endTraining) {
+<div class="workout__btns workout__btns--stop button mt-2">
+  <button class="workout__btn ui-btn ui-btn--danger" (click)="backToList()">
+    <svg lucideIcon="x" aria-hidden="true"></svg>
+    Przerwij trening
+  </button>
+</div>
+} }
 <!-- <app-training-details
   class="d-none--laptop"
   [selectedTraining]="selectedTraining"

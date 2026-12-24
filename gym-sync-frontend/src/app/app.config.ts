@@ -20,6 +20,12 @@ import {
   LucideWeight,
   LucideHourglass,
   LucideCalendarCheck,
+  LucideX,
+  LucideArrowLeft,
+  LucideArrowRight,
+  LucideStepForward,
+  LucideDownload,
+  LucideCheck,
 } from '@lucide/angular';
 import { routes } from './app.routes';
 
@@ -45,6 +51,12 @@ export const appConfig: ApplicationConfig = {
       LucideWeight,
       LucideHourglass,
       LucideCalendarCheck,
+      LucideX,
+      LucideArrowLeft,
+      LucideArrowRight,
+      LucideStepForward,
+      LucideDownload,
+      LucideCheck,
     ),
   ],
 };

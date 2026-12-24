@@ -1,4 +1,11 @@
-import { Component, computed, Input, input, OnInit, output } from '@angular/core';
+import {
+  Component,
+  computed,
+  Input,
+  input,
+  OnInit,
+  output,
+} from '@angular/core';
 import { formatTime } from '../../../../../../../shared/utils/time';
 import { TimeItem } from '../../../../models/training-session.model';
 
@@ -17,6 +24,7 @@ export class Timer implements OnInit {
   seconds: number = 0;
   startTimeFromatted: string = '00:00:00';
   endTimeFromatted: string = '00:00:00';
+  endDateTimeFromatted: string = '00:00:00';
   private intervalId?: number;
 
   readonly reversedList = computed(() => [...this.list()].reverse());
